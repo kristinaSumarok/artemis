@@ -127,8 +127,9 @@
 | `REQ-NFR-001` | **Client-Side Execution:** The application **shall** run entirely in modern desktop web browsers (Chrome, Firefox, Edge, Safari) via C# Blazor WebAssembly with zero backend server dependency. | All | D |
 | `REQ-NFR-002` | **Offline Capability:** Once loaded, the simulator **shall** operate 100% offline with no external API calls required during simulation execution. | All | D |
 | `REQ-NFR-003` | **Architecture Separation:** All physics, resource math, and FDIR logic **shall** reside in `LunarBase.Core` with zero dependency on Blazor or browser UI APIs. | All | I |
-| `REQ-NFR-004` | **Persistence:** The system **shall** support saving and resuming the full simulation state using browser `LocalStorage` (JSON serialization). | All | T, D |
+| `REQ-NFR-004` | **Persistence & Portability (MVP):** The system **shall** auto-save simulation state to browser `LocalStorage` (with a rolling cap on stored C&W log entries) and support manual `.json` file export/import for cross-browser transfer. | All | T, D |
 | `REQ-NFR-005` | **Responsiveness:** A single simulation tick in `LunarBase.Core` **shall** execute in `< 16 ms` to maintain smooth UI rendering at `20x` speed. | All | T |
+| `REQ-NFR-006` | **Optional Cloud Sync (Post-MVP / v2):** The system **shall** allow optional sign-in (Firebase Auth + Firestore) to synchronize saved states across devices, while preserving **Guest Mode** as the default entry point with zero mandatory login wall. | v2 | D |
 
 ---
 

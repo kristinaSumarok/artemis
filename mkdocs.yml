@@ -32,3 +32,4 @@ markdown_extensions:
 nav:
   - Overview: index.md
   - 01 — Concept of Operations (ConOps): 01-conops.md
+  - 02 — Software Requirements (SRS): 02-requirements-srs.md

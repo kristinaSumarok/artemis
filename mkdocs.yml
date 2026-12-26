@@ -31,3 +31,4 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - 01 — Concept of Operations (ConOps): 01-conops.md

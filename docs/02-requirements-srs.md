@@ -37,6 +37,9 @@
 | `REQ-MIS-003` | Every active task **shall** continuously deduct its defined electrical power and consumable/material requirements across its simulated duration. | All | T |
 | `REQ-MIS-004` | The system **shall** allow the operator to abort an in-progress EVA task at any tick, immediately recalling assigned crew to the primary habitat or storm shelter. | All | T, D |
 | `REQ-MIS-005` | The system **shall** support transitioning between `CREWED_NOMINAL` and `DORMANCY` via explicit *Deactivation* and *Activation* sequences once Phase 4 is unlocked. | P4 | T, D |
+| `REQ-MIS-006` | The system **shall** enforce finite crew shift durations (phase-gate handovers in Phases 1–3; scheduled 30–60 day rotations in Phase 4) and allow early crew evacuation if cumulative radiation exposure approaches the `250 mSv` LOC limit. | All | T, D |
+| `REQ-MIS-007` | Before permitting crew departure into `DORMANCY`, the system **shall** require completion of a *Deactivation Checklist* verifying zero active EVAs, sufficient power/thermal margins for autonomous survival, and armed auto-FDIR. | P4 | T, D |
+| `REQ-MIS-008` | Upon new crew arrival (*Activation*), the system **shall** restore cabin Exploration Atmosphere and nominal temperature (`18–27 °C`), replenish scheduled Earth consumables, and reset the active crew's cumulative radiation counter to `0 mSv`. | P2–P4 | T, D |
 
 ---
 
@@ -80,7 +83,18 @@
 
 ---
 
-## 7. Environment, Hazards & FDIR (`REQ-FDIR`)
+## 7. Logistics & Resource Inventory (`REQ-LOG`)
+
+| ID | Requirement Statement | Phase | Verif. |
+| :--- | :--- | :---: | :---: |
+| `REQ-LOG-001` | The system **shall** track base inventory across four categories: **Food** (Earth Rations in crew-days, Hydroponics fresh yield), **Life Support** (potable H₂O, raw ice, compressed O₂), **Construction** (raw regolith, sintered regolith blocks, Earth-delivered hardware spares), and **Propellant** (LH₂/LOX). | All | T |
+| `REQ-LOG-002` | The system **shall** block initiation of any construction or maintenance task if required inventory materials are insufficient, displaying the exact shortfall and projected power impact (kW) to the operator. | All | T, D |
+| `REQ-LOG-003` | The console top status bar **shall** display remaining critical consumables (O₂, potable H₂O, Food) both in physical units and in estimated **days of autonomy** at the current consumption rate. | All | D, T |
+| `REQ-LOG-004` | Resupply cargo landers (Argonaut-class) **shall** replenish Earth-only consumables (Earth Rations and hardware spares) at scheduled mission intervals or phase transitions. | P2–P4 | T |
+
+---
+
+## 8. Environment, Hazards & FDIR (`REQ-FDIR`)
 
 | ID | Requirement Statement | Phase | Verif. |
 | :--- | :--- | :---: | :---: |
@@ -95,7 +109,7 @@
 
 ---
 
-## 8. Operator Console UI (`REQ-UI`)
+## 9. Operator Console UI (`REQ-UI`)
 
 | ID | Requirement Statement | Phase | Verif. |
 | :--- | :--- | :---: | :---: |
@@ -106,7 +120,7 @@
 
 ---
 
-## 9. Non-Functional Requirements (`REQ-NFR`)
+## 10. Non-Functional Requirements (`REQ-NFR`)
 
 | ID | Requirement Statement | Phase | Verif. |
 | :--- | :--- | :---: | :---: |
@@ -118,7 +132,7 @@
 
 ---
 
-## 10. Traceability Summary
+## 11. Traceability Summary
 
 | Requirement Group | ConOps Source (`01-conops.md`) | Target C# Module |
 | :--- | :--- | :--- |

@@ -20,7 +20,7 @@ The system follows a **Modular Monolith** pattern implemented in **C# (.NET)** a
 The entire system (both the simulator and this documentation portal) runs on **zero-cost static hosting** via GitHub Pages. Once loaded by the browser, the MVP executes 100% client-side and offline (`REQ-NFR-001`, `REQ-NFR-002`). Optional cloud sync (v2) connects directly from the browser to Firebase without requiring a custom backend server.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Dev [Source & CI/CD]
         GH[GitHub Repository<br/>main branch] --> ACT1[GitHub Actions<br/>MkDocs Build]
         GH --> ACT2[GitHub Actions<br/>dotnet publish WASM]

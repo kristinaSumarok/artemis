@@ -36,6 +36,7 @@ nav:
   - 02 — Software Requirements (SRS): 02-requirements-srs.md
   - 03 — System Architecture: 03-architecture.md
   - 04 — Simulation Logic: 04-simulation-logic.md
+  - 05 — Safety & Faults (FDIR): 05-fdir-safety.md
 
 plugins:
   - search

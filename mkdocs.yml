@@ -35,6 +35,7 @@ nav:
   - 01 — Concept of Operations (ConOps): 01-conops.md
   - 02 — Software Requirements (SRS): 02-requirements-srs.md
   - 03 — System Architecture: 03-architecture.md
+  - 04 — Simulation Logic: 04-simulation-logic.md
 
 plugins:
   - search

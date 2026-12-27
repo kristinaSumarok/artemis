@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../src/LunarBase.Core/LunarBase.Core.csproj" Id="8031afbb-2309-4766-a511-8fac0e91f4e6" />
+  <Project Path="../src/LunarBase.Web/LunarBase.Web.csproj" />
+  <Project Path="../tests/LunarBase.Core.Tests/LunarBase.Core.Tests.csproj" Id="387009f9-2d12-4719-8db3-fe0283660629" />
+</Solution>

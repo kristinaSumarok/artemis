@@ -34,3 +34,9 @@ nav:
   - 01 — Concept of Operations (ConOps): 01-conops.md
   - 02 — Software Requirements (SRS): 02-requirements-srs.md
   - 03 — System Architecture: 03-architecture.md
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mermaid-zoom.js

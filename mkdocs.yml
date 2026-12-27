@@ -1,5 +1,6 @@
 site_name: Artemis Lunar Base Simulator
 site_url: https://kristinasumarok.github.io/artemis/
+
 theme:
   name: material
   palette:
@@ -35,8 +36,9 @@ nav:
   - 02 — Software Requirements (SRS): 02-requirements-srs.md
   - 03 — System Architecture: 03-architecture.md
 
-extra_css:
-  - stylesheets/extra.css
-
-extra_javascript:
-  - javascripts/mermaid-zoom.js
+plugins:
+  - search
+  - panzoom:
+      full_screen: true
+      include_selectors:
+        - ".mermaid"

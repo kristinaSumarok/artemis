@@ -1,0 +1,1158 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kristinasumarok.github.io/artemis/01-conops/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../02-requirements-srs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>01 — Concept of Operations (ConOps) - Artemis Lunar Base Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-concept-of-operations-conops" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-header__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Artemis Lunar Base Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 — Concept of Operations (ConOps)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-nav__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Artemis Lunar Base Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Concept of Operations (ConOps)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Concept of Operations (ConOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-operational-concept-operator-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Operational Concept &amp; Operator Role
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Operational Concept &amp; Operator Role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-operator-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Operator Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-time-model-interactive-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Time Model &amp; Interactive Operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Time Model &amp; Interactive Operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-unified-simulation-clock-environmental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Unified Simulation Clock &amp; Environmental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-point-and-click-task-construction-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Point-and-Click Task &amp; Construction Queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-phase-gated-missions-unlocks-kpis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phase-Gated Missions, Unlocks &amp; KPIs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-base-operational-modes-annunciation-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Base Operational Modes &amp; Annunciation System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Base Operational Modes &amp; Annunciation System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-operational-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Operational Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-caution-warning-cw-hierarchy-nasa-std-3001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Caution &amp; Warning (C&amp;W) Hierarchy (NASA-STD-3001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-key-operational-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Key Operational Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Key Operational Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-a-nominal-sunlit-shift-crewed_nominal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario A: Nominal Sunlit Shift (CREWED_NOMINAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-b-multi-day-south-pole-eclipse-crewed_nominal-safe_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario B: Multi-Day South Pole Eclipse (CREWED_NOMINAL → SAFE_MODE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-c-mid-eva-hazard-crewed_nominal-contingency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario C: Mid-EVA Hazard (CREWED_NOMINAL → CONTINGENCY)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-d-uncrewed-quiescent-operations-dormancy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario D: Uncrewed Quiescent Operations (DORMANCY)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failure-conditions-loc-lom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Failure Conditions (LOC &amp; LOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-requirements-srs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 — Software Requirements (SRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-simulation-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Simulation Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-fdir-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 — Safety & Faults (FDIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Standards & References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-operational-concept-operator-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Operational Concept &amp; Operator Role
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Operational Concept &amp; Operator Role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-operator-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Operator Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-time-model-interactive-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Time Model &amp; Interactive Operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Time Model &amp; Interactive Operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-unified-simulation-clock-environmental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Unified Simulation Clock &amp; Environmental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-point-and-click-task-construction-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Point-and-Click Task &amp; Construction Queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-phase-gated-missions-unlocks-kpis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phase-Gated Missions, Unlocks &amp; KPIs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-base-operational-modes-annunciation-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Base Operational Modes &amp; Annunciation System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Base Operational Modes &amp; Annunciation System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-operational-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Operational Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-caution-warning-cw-hierarchy-nasa-std-3001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Caution &amp; Warning (C&amp;W) Hierarchy (NASA-STD-3001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-key-operational-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Key Operational Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Key Operational Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-a-nominal-sunlit-shift-crewed_nominal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario A: Nominal Sunlit Shift (CREWED_NOMINAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-b-multi-day-south-pole-eclipse-crewed_nominal-safe_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario B: Multi-Day South Pole Eclipse (CREWED_NOMINAL → SAFE_MODE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-c-mid-eva-hazard-crewed_nominal-contingency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario C: Mid-EVA Hazard (CREWED_NOMINAL → CONTINGENCY)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-d-uncrewed-quiescent-operations-dormancy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario D: Uncrewed Quiescent Operations (DORMANCY)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failure-conditions-loc-lom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Failure Conditions (LOC &amp; LOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="01-concept-of-operations-conops">01 — Concept of Operations (ConOps)</h1>
+<div class="admonition info">
+<p class="admonition-title">Document Purpose</p>
+<p>This Concept of Operations (ConOps) defines <strong>how</strong> the Artemis Lunar South Pole Base is operated from the console operator's perspective across nominal, contingency, safe, and dormant operations. Aligned with NASA's <strong>Moon to Mars Architecture</strong> and <strong>NASA-STD-3001</strong>, it establishes the operational baseline for all downstream software requirements (<code>02-requirements-srs.md</code>) and fault-handling logic (<code>05-fdir-safety.md</code>).</p>
+</div>
+<hr />
+<h2 id="1-operational-concept-operator-role">1. Operational Concept &amp; Operator Role</h2>
+<p>The user acts as the <strong>Surface Operations Controller</strong> at an integrated Mission Control / Habitat Operations Console. The operator does not pilot spacecraft or manually control individual astronauts; instead, the operator supervises base-level subsystems, manages power and consumables, dispatches time-based surface tasks, and executes Fault Detection, Isolation, and Recovery (FDIR).</p>
+<h3 id="core-operator-responsibilities">Core Operator Responsibilities</h3>
+<ul>
+<li><strong>Electrical Power System (EPS):</strong> Balance power generation (VSAT solar arrays, Fission Surface Power) against subsystem loads (ECLSS, thermal control, ISRU, comms) and energy storage (batteries / regenerative fuel cells) across sunlit and shadowed periods.</li>
+<li><strong>Environmental Control &amp; Life Support (ECLSS):</strong> Maintain cabin <strong>Exploration Atmosphere</strong> (56.5 kPa, 34% O₂—selected by NASA to minimize EVA pre-breathe time), scrub CO₂, control cabin temperature, and manage potable water reserves.</li>
+<li><strong>Surface Operations &amp; Build-Up:</strong> Issue point-and-click EVA and robotic tasks to deploy power/comms assets, scout Permanently Shadowed Regions (PSRs), construct plume-mitigation pads and shielding, and integrate new habitat modules.</li>
+<li><strong>Caution &amp; Warning (C&amp;W) and FDIR Response:</strong> Respond to tiered system alerts, isolate breached or failed compartments, recall EVA crew to radiation storm shelters, and schedule lunar dust maintenance.</li>
+</ul>
+<hr />
+<h2 id="2-time-model-interactive-operations">2. Time Model &amp; Interactive Operations</h2>
+<h3 id="21-unified-simulation-clock-environmental-model">2.1 Unified Simulation Clock &amp; Environmental Model</h3>
+<ul>
+<li><strong>Unified Simulation Clock:</strong> Operators control simulation speed (<code>Pause</code>, <code>1x</code>, <code>5x</code>, <code>20x</code>). All environmental variables—solar elevation angle, surface temperature, regolith dust accumulation, shallow/thermal moonquakes, micrometeoroid flux, and Solar Particle Events (SPEs)—advance strictly on the unified simulation clock to maintain physical consistency.</li>
+<li><strong>Calibrated Hazard Model:</strong> Space weather and surface hazards are driven by a local probabilistic model calibrated to NASA Solar Cycle 25 and Apollo/LRO lunar environmental statistics, ensuring deterministic, testable, and offline-capable execution. <em>(Note: Live real-time API streaming was intentionally excluded due to wall-clock vs. accelerated simulation-clock desynchronization; documented in <code>ADR-001</code>.)</em></li>
+</ul>
+<h3 id="22-point-and-click-task-construction-queue">2.2 Point-and-Click Task &amp; Construction Queue</h3>
+<ul>
+<li>Operators select interactive map zones or base compartments to initiate time-based surface/EVA tasks (e.g., <em>Deploy VSAT</em>, <em>Dispatch LTV Rover</em>, <em>Service Suitport Seals</em>, <em>Construct Hydroponics Bay</em>).</li>
+<li>Every task consumes <strong>simulated time</strong>, <strong>crew/robotic availability</strong>, <strong>electrical power</strong>, and <strong>stored resources</strong> (Earth-delivered consumables in Phases 1–2; mined lunar H₂O and sintered regolith in Phases 3–4).</li>
+<li>Active EVA tasks can be <strong>aborted mid-execution</strong> if a hazard (SPE, moonquake, or cabin breach) occurs, requiring immediate crew recall to shelter before work can resume.</li>
+</ul>
+<hr />
+<h2 id="3-phase-gated-missions-unlocks-kpis">3. Phase-Gated Missions, Unlocks &amp; KPIs</h2>
+<p>Base expansion follows NASA-style <strong>Gate Reviews</strong>. Advanced infrastructure remains locked until the current phase's mission checklist and Key Performance Indicators (KPIs) are satisfied.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Core Mission Checklist</th>
+<th style="text-align: left;">Gate KPIs (Required to Advance)</th>
+<th style="text-align: left;">Unlocked Assets / Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Phase 1: Touchdown &amp; Setup</strong></td>
+<td style="text-align: left;">1. Stabilize HLS lander ECLSS<br>2. Deploy VSAT solar mast<br>3. Lock LunaNet / Moonlight comms</td>
+<td style="text-align: left;">• Net power margin &gt;= 0 kW in sunlight<br>• Comms link uptime &gt;= 95%<br>• Survive 1st eclipse cycle with cabin temp &gt;= 18 °C and nominal O₂ partial pressure</td>
+<td style="text-align: left;">HLS Lander Systems, VSAT Mast, Comms Dish, Basic Battery Bank</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 2: Recon &amp; Initial Habitat</strong></td>
+<td style="text-align: left;">1. Dispatch LTV rover to scout PSR craters<br>2. Confirm water-ice deposit<br>3. Pressurize &amp; dock Surface Habitat (MPH-class)<br>4. Commission Suitport / dust-lock airlock</td>
+<td style="text-align: left;">• &gt;= 1 viable PSR water-ice deposit mapped<br>• Habitat stable at Exploration Atmosphere (56.5 kPa ±2%, 34% O₂)<br>• Regenerative Fuel Cell (RFC) reserve &gt;= 48 hrs of eclipse load</td>
+<td style="text-align: left;">Lunar Terrain Vehicle (LTV), Surface Habitat (MPH), Regenerative Fuel Cells (RFC), Suitport Dust-Lock</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 3: Resource Extraction (ISRU)</strong></td>
+<td style="text-align: left;">1. Deploy ice-mining &amp; purification unit<br>2. Commission O₂ / propellant electrolysis<br>3. Sinter landing pad &amp; blast berms<br>4. Emplace regolith radiation shielding</td>
+<td style="text-align: left;">• Net-positive H₂O &amp; O₂ production (output &gt; crew burn)<br>• Regolith shielding reduces SPE shelter dose by &gt;= 70%<br>• Zero plume-ejecta damage during cargo lander arrival</td>
+<td style="text-align: left;">Ice Extractor, Electrolysis Plant, Regolith Sintering Unit, Radiation Berms, <strong>Hydroponics Bay (unlocked at gate)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 4: Expansion &amp; Autonomy</strong></td>
+<td style="text-align: left;">1. Deploy 40 kWe Fission Surface Power (FSP)<br>2. Build Hydroponics Bay &amp; Science Lab<br>3. Execute 1 full <strong>Dormancy</strong> cycle between crews</td>
+<td style="text-align: left;">• Continuous power through 100% eclipse (0 Safe Mode drops)<br>• Supplemental fresh food &gt;= 20% using mined lunar water<br>• Autonomous FDIR maintains nominal margins during Dormancy</td>
+<td style="text-align: left;">Fission Surface Power (FSP), Hydroponics Bay, Science Lab, Pressurized Rover Garage</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-base-operational-modes-annunciation-system">4. Base Operational Modes &amp; Annunciation System</h2>
+<p>Following NASA human spaceflight standards, <strong>Operational Modes</strong> (hardware/mission configuration) and <strong>Caution &amp; Warning (C&amp;W) Classes</strong> (alarm severity) are decoupled. A minor <code>Class 3 Caution</code> can occur during <code>CREWED_NOMINAL</code> or <code>DORMANCY</code> without forcing a mode change.</p>
+<h3 id="41-operational-modes">4.1 Operational Modes</h3>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    
+    <nav class="panzoom-nav">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; CREWED_NOMINAL
+    CREWED_NOMINAL --&gt; CONTINGENCY : Class 1/2 Hazard (Breach, SPE, Quake)
+    CREWED_NOMINAL --&gt; SAFE_MODE : Severe power / thermal deficit
+    CONTINGENCY --&gt; SAFE_MODE : Threat isolated, base degraded
+    CONTINGENCY --&gt; CREWED_NOMINAL : Hazard cleared &amp; systems verified
+    SAFE_MODE --&gt; CREWED_NOMINAL : Margins restored &amp; loads re-enabled
+    CREWED_NOMINAL --&gt; DORMANCY : Deactivation (Crew departure - Phase 4)
+    DORMANCY --&gt; CREWED_NOMINAL : Activation (Crew arrival &amp; repress)
+    DORMANCY --&gt; SAFE_MODE : Autonomous fault during Dormancy
+    SAFE_MODE --&gt; DORMANCY : Autonomous recovery (Uncrewed)</code></pre> 
+    <div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operational Mode</th>
+<th style="text-align: left;">Trigger Condition</th>
+<th style="text-align: left;">System Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>CREWED_NOMINAL</code></strong></td>
+<td style="text-align: left;">Crew on site; core subsystems within operational limits.</td>
+<td style="text-align: left;">Full subsystem availability; EVAs, rover sorties, ISRU, and construction enabled.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CONTINGENCY</code></strong></td>
+<td style="text-align: left;">Active Class 1 or Class 2 hazard (depressurization, SPE radiation storm, major moonquake).</td>
+<td style="text-align: left;">Active EVAs aborted; crew ordered to storm shelter; affected bulkheads isolated; operator executes recovery procedures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SAFE_MODE</code></strong></td>
+<td style="text-align: left;">Severe power/thermal deficit or multi-system fault threatening survival.</td>
+<td style="text-align: left;">Non-essential loads (ISRU, lab, rover charging) automatically shed; power prioritized strictly to ECLSS, thermal heaters, and comms.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>DORMANCY</code></strong></td>
+<td style="text-align: left;">Uncrewed quiescent period between Artemis crew rotations (Phase 4).</td>
+<td style="text-align: left;">Cabin placed in low-power preservation state; automated FDIR protects avionics, thermal limits, and stored O₂/H₂O until next crew <strong>Activation</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-caution-warning-cw-hierarchy-nasa-std-3001">4.2 Caution &amp; Warning (C&amp;W) Hierarchy (NASA-STD-3001)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">C&amp;W Class</th>
+<th style="text-align: left;">Color</th>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Console Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Class 1 — Emergency</strong></td>
+<td style="text-align: left;">Red (Flashing)</td>
+<td style="text-align: left;">Immediate life-threatening hazard requiring instant action.</td>
+<td style="text-align: left;">Rapid depressurization (micrometeoroid breach), fire, toxic atmosphere.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Class 2 — Warning</strong></td>
+<td style="text-align: left;">Red</td>
+<td style="text-align: left;">Imminent threat to crew safety or mission-critical hardware.</td>
+<td style="text-align: left;">SPE radiation threshold exceeded, critical CO₂ rise, primary power bus failure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Class 3 — Caution</strong></td>
+<td style="text-align: left;">Amber</td>
+<td style="text-align: left;">Off-nominal degradation requiring timely operator action.</td>
+<td style="text-align: left;">High dust on VSAT panels, RFC/battery reserve &lt; 35%, airlock seal wear.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Class 4 — Advisory</strong></td>
+<td style="text-align: left;">Blue / White</td>
+<td style="text-align: left;">Informational operational status; no fault present.</td>
+<td style="text-align: left;">Eclipse entry/exit, LTV arrived at PSR, construction task completed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-key-operational-scenarios">5. Key Operational Scenarios</h2>
+<h3 id="scenario-a-nominal-sunlit-shift-crewed_nominal">Scenario A: Nominal Sunlit Shift (<code>CREWED_NOMINAL</code>)</h3>
+<ul>
+<li><strong>Context:</strong> Sun is low on the South Pole horizon; VSAT arrays are tracking sunlight.</li>
+<li><strong>Flow:</strong> Solar arrays power ECLSS, thermal control, and comms while surplus energy charges batteries/RFCs. The operator monitors cabin atmosphere (56.5 kPa / 34% O₂), schedules Suitport dust maintenance, and dispatches the LTV rover to survey a nearby PSR crater.</li>
+</ul>
+<h3 id="scenario-b-multi-day-south-pole-eclipse-crewed_nominal-safe_mode">Scenario B: Multi-Day South Pole Eclipse (<code>CREWED_NOMINAL</code> → <code>SAFE_MODE</code>)</h3>
+<ul>
+<li><strong>Context:</strong> Local crater topography blocks sunlight for 120+ hours; surface temperature plunges below −200 °C.</li>
+<li><strong>Flow:</strong> Solar output drops to 0 kW and thermal heater demand spikes. When storage crosses 35%, a <strong>Class 3 Caution</strong> triggers. If reserves continue falling, the operator manually sheds ISRU and rover charging—or the base automatically enters <strong><code>SAFE_MODE</code></strong>—to preserve ECLSS and heating until sunlight returns.</li>
+</ul>
+<h3 id="scenario-c-mid-eva-hazard-crewed_nominal-contingency">Scenario C: Mid-EVA Hazard (<code>CREWED_NOMINAL</code> → <code>CONTINGENCY</code>)</h3>
+<ul>
+<li><strong>Context:</strong> Crew is outside deploying a VSAT mast when dosimeters detect an incoming Solar Particle Event (or a micrometeoroid breaches the Airlock).</li>
+<li><strong>Flow:</strong></li>
+<li><strong>Detection:</strong> Sensors raise a <strong>Class 1 Emergency</strong> (breach) or <strong>Class 2 Warning</strong> (SPE) within 1 tick and transition the base to <strong><code>CONTINGENCY</code></strong>.</li>
+<li><strong>Isolation / Recall:</strong> The operator aborts the active EVA to recall crew to the shielded storm shelter (or isolates the breached Airlock bulkhead to protect the primary Habitat).</li>
+<li><strong>Recovery:</strong> Once radiation subsides (or structural patching completes), the operator verifies nominal telemetry, clears the C&amp;W alarm, and returns to <strong><code>CREWED_NOMINAL</code></strong>.</li>
+</ul>
+<h3 id="scenario-d-uncrewed-quiescent-operations-dormancy">Scenario D: Uncrewed Quiescent Operations (<code>DORMANCY</code>)</h3>
+<ul>
+<li><strong>Context:</strong> The crew completes their surface mission and departs; the outpost must survive autonomously until the next Artemis crew arrives.</li>
+<li><strong>Flow:</strong> The operator executes <strong>Deactivation</strong>, transitioning the base to <strong><code>DORMANCY</code></strong>. Crew consumables drop to zero while Fission Surface Power and autonomous FDIR keep avionics warm, manage dust/thermal cycles, and safeguard stored O₂ and H₂O for the next crew's <strong>Activation</strong>.</li>
+</ul>
+<hr />
+<h2 id="6-failure-conditions-loc-lom">6. Failure Conditions (LOC &amp; LOM)</h2>
+<p>Following NASA risk classification, a simulation run ends in mission failure if any <strong>Loss of Crew (LOC)</strong> or <strong>Loss of Mission (LOM)</strong> threshold is breached:</p>
+<ul>
+<li><strong>Loss of Crew (LOC — Crewed Operations):</strong></li>
+<li>Habitable compartment O₂ partial pressure drops below survivable limits or CO₂ exceeds lethal thresholds for sustained ticks.</li>
+<li>Unisolated depressurization drains the primary inhabited module.</li>
+<li>Total power exhaustion causes cabin temperature to drop below human survival thresholds.</li>
+<li>Cumulative crew radiation dose exceeds mission abort/lethal limits during an unshielded SPE.</li>
+<li><strong>Loss of Mission (LOM — Dormancy / Uncrewed):</strong></li>
+<li>Complete power and thermal collapse during <code>DORMANCY</code>, permanently freezing avionics, fluid lines, and stored propellant/water reserves before the next crew arrives.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>

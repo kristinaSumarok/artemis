@@ -1,0 +1,930 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kristinasumarok.github.io/artemis/06-references/">
+      
+      
+        <link rel="prev" href="../05-fdir-safety/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>06 — Standards & References - Artemis Lunar Base Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#06-standards-references-glossary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-header__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Artemis Lunar Base Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              06 — Standards & References
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-nav__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Artemis Lunar Base Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-conops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Concept of Operations (ConOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-requirements-srs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 — Software Requirements (SRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-simulation-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Simulation Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-fdir-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 — Safety & Faults (FDIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Standards & References
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Standards & References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-applicable-engineering-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Applicable Engineering Standards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-artemis-architecture-hardware-baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Artemis Architecture &amp; Hardware Baselines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lunar-environment-hazard-calibration-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lunar Environment &amp; Hazard Calibration Datasets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-software-documentation-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Software &amp; Documentation Tooling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-glossary-acronyms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Glossary &amp; Acronyms
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-applicable-engineering-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Applicable Engineering Standards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-artemis-architecture-hardware-baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Artemis Architecture &amp; Hardware Baselines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lunar-environment-hazard-calibration-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lunar Environment &amp; Hazard Calibration Datasets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-software-documentation-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Software &amp; Documentation Tooling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-glossary-acronyms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Glossary &amp; Acronyms
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="06-standards-references-glossary">06 — Standards, References &amp; Glossary</h1>
+<div class="admonition info">
+<p class="admonition-title">Document Purpose</p>
+<p>This document lists the <strong>NASA</strong> and <strong>ECSS</strong> engineering standards, lunar environment datasets, and mission-architecture baselines used to calibrate the Artemis Lunar Base Control Simulator, followed by a consolidated glossary of acronyms used across <code>01-conops.md</code> through <code>05-fdir-safety.md</code>.</p>
+</div>
+<hr />
+<h2 id="1-applicable-engineering-standards">1. Applicable Engineering Standards</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Document ID</th>
+<th style="text-align: left;">Title / Issuing Body</th>
+<th style="text-align: left;">Where Applied in Simulator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NASA-STD-3001 (Vol. 1 &amp; 2)</strong></td>
+<td style="text-align: left;"><em>NASA Space Flight Human-System Standard: Crew Health &amp; Human Factors, Habitability, and Environmental Health</em></td>
+<td style="text-align: left;">Exploration Atmosphere (<code>56.5 kPa</code>, <code>34% O₂</code>), crew metabolic rates (<code>0.84 kg O₂/day</code>, <code>1.0 kg CO₂/day</code>, <code>2.5 L H₂O/day</code>), CO₂ caution/warning limits, 4-tier Caution &amp; Warning (C&amp;W) classes, and radiation dose limits (<code>250 mSv</code> mission / <code>600 mSv</code> career).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECSS-E-ST-10C</strong></td>
+<td style="text-align: left;"><em>Space Engineering — System Engineering General Requirements</em> (ESA / ECSS)</td>
+<td style="text-align: left;">ConOps structure (<code>01-conops.md</code>), phase-gate mission progression, KPI verification, and bidirectional requirements traceability.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECSS-E-ST-40C</strong></td>
+<td style="text-align: left;"><em>Space Engineering — Software</em> (ESA / ECSS)</td>
+<td style="text-align: left;">Formal SRS requirement phrasing (<code>shall</code>), requirement identifiers (<code>REQ-*</code>), and verification methods (<code>T</code>, <code>A</code>, <code>I</code>, <code>D</code>) in <code>02-requirements-srs.md</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECSS-E-ST-70-11C</strong></td>
+<td style="text-align: left;"><em>Space Segment Operability</em> (ESA / ECSS)</td>
+<td style="text-align: left;">Decoupled operational modes (<code>CREWED_NOMINAL</code>, <code>CONTINGENCY</code>, <code>SAFE_MODE</code>, <code>DORMANCY</code>), autonomous safing, and FDIR fault-response hierarchy (<code>05-fdir-safety.md</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-artemis-architecture-hardware-baselines">2. Artemis Architecture &amp; Hardware Baselines</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">Source / Program</th>
+<th style="text-align: left;">Modeled Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Moon to Mars Architecture Definition Document (ADD)</strong></td>
+<td style="text-align: left;">NASA Exploration Systems Development Mission Directorate (ESDMD)</td>
+<td style="text-align: left;">Phase-gated surface build-up, HLS early stays, Surface Habitat (MPH-class), crew rotation windows, and uncrewed <code>DORMANCY</code> / <code>Activation</code> / <code>Deactivation</code> cycles.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vertical Solar Array Technology (VSAT)</strong></td>
+<td style="text-align: left;">NASA Space Technology Mission Directorate (STMD)</td>
+<td style="text-align: left;"><code>10 kW</code> vertical sun-tracking solar masts designed for low-elevation (<code>~1.5°</code> axial tilt) South Pole illumination.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fission Surface Power (FSP)</strong></td>
+<td style="text-align: left;">NASA / U.S. Department of Energy</td>
+<td style="text-align: left;"><code>40 kWe</code> continuous, eclipse-independent nuclear power system unlocked in Phase 4.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Argonaut (EL3) &amp; Moonlight / LunaNet</strong></td>
+<td style="text-align: left;">ESA / NASA Interoperable Lunar Architecture</td>
+<td style="text-align: left;">Scheduled Earth-to-Moon cargo resupply landers (rations &amp; hardware spares) and South Pole communications relay uptime (<code>&gt;= 95%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lunar Terrain Vehicle (LTV) &amp; Suitport Concepts</strong></td>
+<td style="text-align: left;">NASA Artemis Surface Mobility</td>
+<td style="text-align: left;">Unpressurized scouting rover for Permanently Shadowed Region (PSR) water-ice reconnaissance and dust-mitigating airlock operations.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-lunar-environment-hazard-calibration-datasets">3. Lunar Environment &amp; Hazard Calibration Datasets</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dataset / Model</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Calibration Usage in <code>LunarBase.Core</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>LRO Diviner Lunar Radiometer &amp; LOLA Topography</strong></td>
+<td style="text-align: left;">NASA Lunar Reconnaissance Orbiter</td>
+<td style="text-align: left;">South Pole illumination cycles, <code>48–140 hr</code> terrain-shadow eclipses, and external surface temperature swings (<code>+50 °C</code> sunlit to <code>−220 °C</code> deep shadow).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NASA Meteoroid Engineering Model (MEM 3)</strong></td>
+<td style="text-align: left;">NASA Marshall Space Flight Center</td>
+<td style="text-align: left;">Baseline Poisson flux rates for micrometeoroid hull breaches and regolith-shielding penetration reduction (<code>× 0.25</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apollo Lunar Surface Experiments Package (ALSEP)</strong></td>
+<td style="text-align: left;">NASA Apollo 12, 14, 15, 16 Passive Seismic Network</td>
+<td style="text-align: left;">Distinction between rare, stronger <strong>shallow tectonic moonquakes</strong> and terminator-clustered <strong>thermal moonquakes</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Solar Cycle 25 &amp; Lunar Radiation Dosimetry (LRO CRaTER / Chang'e 4 LND)</strong></td>
+<td style="text-align: left;">NASA / NOAA Space Weather</td>
+<td style="text-align: left;">Solar Particle Event (SPE) frequency, <code>30–90 min</code> onset warning windows, <code>8–25 mSv/hr</code> storm flux, and <code>~0.055 mSv/hr</code> (<code>~1.3 mSv/day</code>) Galactic Cosmic Ray (GCR) background.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Plume-Surface Interaction (PSI) Research</strong></td>
+<td style="text-align: left;">NASA Langley / MSFC</td>
+<td style="text-align: left;">Ejecta dust/debris damage when landers touch down without a sintered regolith landing pad and blast berms (<code>REQ-FDIR-008</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-software-documentation-tooling">4. Software &amp; Documentation Tooling</h2>
+<ul>
+<li><strong>.NET / C# &amp; Blazor WebAssembly:</strong> Client-side execution of the decoupled <code>LunarBase.Core</code> simulation engine and <code>LunarBase.Web</code> SVG console on static GitHub Pages (<code>ADR-002</code>, <code>ADR-003</code>).</li>
+<li><strong>xUnit:</strong> Automated deterministic verification test suite mapped directly to <code>REQ-*</code> and <code>FDIR-*</code> identifiers using seeded PRNG runs (<code>REQ-SIM-004</code>).</li>
+<li><strong>MkDocs Material + Mermaid.js + <code>mkdocs-panzoom-plugin</code>:</strong> Docs-as-Code engineering portal deployed automatically via GitHub Actions.</li>
+<li><strong>Browser <code>LocalStorage</code> &amp; Firebase Spark Plan (v2):</strong> Staged persistence behind <code>ISaveGameService</code> (<code>ADR-004</code>).</li>
+</ul>
+<hr />
+<h2 id="5-glossary-acronyms">5. Glossary &amp; Acronyms</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acronym</th>
+<th style="text-align: left;">Full Term</th>
+<th style="text-align: left;">Brief Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ADR</strong></td>
+<td style="text-align: left;">Architecture Decision Record</td>
+<td style="text-align: left;">Short engineering log capturing a key design choice, alternatives considered, and rationale.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C&amp;W</strong></td>
+<td style="text-align: left;">Caution &amp; Warning</td>
+<td style="text-align: left;">NASA-STD-3001 4-tier alarm hierarchy (<code>Class 1 Emergency</code> through <code>Class 4 Advisory</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ConOps</strong></td>
+<td style="text-align: left;">Concept of Operations</td>
+<td style="text-align: left;">High-level operational description of how the operator runs the base across normal and emergency scenarios.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECLSS</strong></td>
+<td style="text-align: left;">Environmental Control &amp; Life Support System</td>
+<td style="text-align: left;">Subsystems managing cabin pressure, O₂, CO₂ scrubbing, temperature, and potable water recovery.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECSS</strong></td>
+<td style="text-align: left;">European Cooperation for Space Standardization</td>
+<td style="text-align: left;">European aerospace engineering standards body (ESA and partner agencies).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EPS</strong></td>
+<td style="text-align: left;">Electrical Power System</td>
+<td style="text-align: left;">Power generation (VSAT, FSP), energy storage (batteries, RFCs), and load distribution.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EVA</strong></td>
+<td style="text-align: left;">Extravehicular Activity</td>
+<td style="text-align: left;">Crew operations conducted outside pressurized habitats in spacesuits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FDIR</strong></td>
+<td style="text-align: left;">Fault Detection, Isolation, and Recovery</td>
+<td style="text-align: left;">Automated and manual processes that detect anomalies, contain damage, and restore nominal operations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FMEA</strong></td>
+<td style="text-align: left;">Failure Modes and Effects Analysis</td>
+<td style="text-align: left;">Structured matrix mapping each fault mode to its trigger, impact, and mitigation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FSP</strong></td>
+<td style="text-align: left;">Fission Surface Power</td>
+<td style="text-align: left;"><code>40 kWe</code> compact nuclear reactor providing continuous power through lunar eclipses.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GCR</strong></td>
+<td style="text-align: left;">Galactic Cosmic Rays</td>
+<td style="text-align: left;">Constant high-energy background radiation from deep space (~<code>1.3 mSv/day</code> unshielded on the Moon).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HLS</strong></td>
+<td style="text-align: left;">Human Landing System</td>
+<td style="text-align: left;">Crewed lunar lander serving as the initial Phase 1 habitat and crew rotation transport.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ISRU</strong></td>
+<td style="text-align: left;">In-Situ Resource Utilization</td>
+<td style="text-align: left;">Producing water, oxygen, propellant, and sintered building blocks from local lunar ice and regolith.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KPI</strong></td>
+<td style="text-align: left;">Key Performance Indicator</td>
+<td style="text-align: left;">Measurable threshold required to pass a mission Phase Gate review.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LOC / LOM</strong></td>
+<td style="text-align: left;">Loss of Crew / Loss of Mission</td>
+<td style="text-align: left;">NASA failure classifications distinguishing fatal crew hazards from unrecoverable uncrewed base loss.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LTV</strong></td>
+<td style="text-align: left;">Lunar Terrain Vehicle</td>
+<td style="text-align: left;">Surface scouting rover used to map water-ice deposits inside PSR craters.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MPH</strong></td>
+<td style="text-align: left;">Multi-Purpose Habitat</td>
+<td style="text-align: left;">Pressurized lunar surface habitat module deployed in Phase 2.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PSR</strong></td>
+<td style="text-align: left;">Permanently Shadowed Region</td>
+<td style="text-align: left;">Deep South Pole crater interiors that never receive direct sunlight and trap water ice.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RFC</strong></td>
+<td style="text-align: left;">Regenerative Fuel Cell</td>
+<td style="text-align: left;">Closed-loop H₂/O₂ energy storage system providing multi-day eclipse backup (<code>600 kWh</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SoC</strong></td>
+<td style="text-align: left;">State of Charge</td>
+<td style="text-align: left;">Remaining stored electrical energy expressed as a percentage (<code>0–100%</code>) of maximum capacity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SPE</strong></td>
+<td style="text-align: left;">Solar Particle Event</td>
+<td style="text-align: left;">Sudden surge of high-energy solar protons ("solar storm") requiring immediate shelter.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SRS</strong></td>
+<td style="text-align: left;">Software Requirements Specification</td>
+<td style="text-align: left;">Formal list of verifiable system requirements (<code>REQ-*</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VSAT</strong></td>
+<td style="text-align: left;">Vertical Solar Array Technology</td>
+<td style="text-align: left;">Tall, rotating solar mast optimized for low-angle Lunar South Pole sunlight.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>

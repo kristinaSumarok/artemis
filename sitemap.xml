@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/01-conops/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/02-requirements-srs/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/03-architecture/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/04-simulation-logic/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/05-fdir-safety/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://kristinasumarok.github.io/artemis/06-references/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+</urlset>

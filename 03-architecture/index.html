@@ -1,0 +1,1024 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kristinasumarok.github.io/artemis/03-architecture/">
+      
+      
+        <link rel="prev" href="../02-requirements-srs/">
+      
+      
+        <link rel="next" href="../04-simulation-logic/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>03 — System Architecture - Artemis Lunar Base Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-system-architecture-design-decisions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-header__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Artemis Lunar Base Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              03 — System Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-nav__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Artemis Lunar Base Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-conops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Concept of Operations (ConOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-requirements-srs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 — Software Requirements (SRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — System Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architectural-style-modular-monolith" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architectural Style: Modular Monolith
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-deployment-hosting-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Deployment &amp; Hosting Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-component-subsystem-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Component &amp; Subsystem Interaction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-c-solution-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed C# Solution Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-architecture-decision-records-adrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Architecture Decision Records (ADRs)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Architecture Decision Records (ADRs)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adr-001-reject-live-real-time-space-weather-api-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-001: Reject Live Real-Time Space Weather API Streaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-002-modular-monolith-over-microservices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-002: Modular Monolith Over Microservices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-003-interactive-2d-svg-console-over-3d-engine-for-baseline-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-003: Interactive 2D SVG Console Over 3D Engine for Baseline Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-004-staged-persistence-strategy-localstorage-mvp-optional-firebase-sync-in-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-004: Staged Persistence Strategy (LocalStorage MVP, Optional Firebase Sync in v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-architecture-requirements-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Architecture Requirements Traceability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-simulation-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Simulation Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-fdir-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 — Safety & Faults (FDIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Standards & References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architectural-style-modular-monolith" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architectural Style: Modular Monolith
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-deployment-hosting-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Deployment &amp; Hosting Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-component-subsystem-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Component &amp; Subsystem Interaction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-c-solution-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed C# Solution Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-architecture-decision-records-adrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Architecture Decision Records (ADRs)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Architecture Decision Records (ADRs)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adr-001-reject-live-real-time-space-weather-api-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-001: Reject Live Real-Time Space Weather API Streaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-002-modular-monolith-over-microservices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-002: Modular Monolith Over Microservices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-003-interactive-2d-svg-console-over-3d-engine-for-baseline-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-003: Interactive 2D SVG Console Over 3D Engine for Baseline Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-004-staged-persistence-strategy-localstorage-mvp-optional-firebase-sync-in-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-004: Staged Persistence Strategy (LocalStorage MVP, Optional Firebase Sync in v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-architecture-requirements-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Architecture Requirements Traceability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="03-system-architecture-design-decisions">03 — System Architecture &amp; Design Decisions</h1>
+<div class="admonition info">
+<p class="admonition-title">Document Purpose</p>
+<p>This document defines the software architecture, deployment topology, subsystem boundaries, and <strong>Architecture Decision Records (ADRs)</strong> for the Artemis Lunar Base Control Simulator. It satisfies the structural and non-functional requirements (<code>REQ-NFR-001</code> through <code>REQ-NFR-006</code>) defined in <a href="../02-requirements-srs/">02-requirements-srs.md</a>.</p>
+</div>
+<hr />
+<h2 id="1-architectural-style-modular-monolith">1. Architectural Style: Modular Monolith</h2>
+<p>The system follows a <strong>Modular Monolith</strong> pattern implemented in <strong>C# (.NET)</strong> and deployed as a <strong>Blazor WebAssembly</strong> application.</p>
+<ul>
+<li><strong><code>LunarBase.Core</code> (Domain &amp; Simulation Engine):</strong> A pure C# class library with <strong>zero UI, browser, or cloud SDK dependencies</strong>. It owns the <code>SimulationClock</code>, physics/resource math, environmental hazard models, inventory, mission/rotation state, and FDIR logic. Keeping it strictly decoupled guarantees deterministic unit testing (<code>xUnit</code>) and allows future reuse inside a 3D engine (e.g., Unity) without rewriting core logic.</li>
+<li><strong><code>LunarBase.Web</code> (Operator Console UI):</strong> A Blazor WebAssembly frontend that renders the interactive 2D SVG surface/habitat map, telemetry readouts, Caution &amp; Warning (C&amp;W) event log, inventory/build panels, and save-state management (<code>ISaveGameService</code>). It never mutates simulation math directly—it dispatches typed <strong>Commands</strong> to <code>LunarBase.Core</code> and renders read-only <strong>State Snapshots</strong>.</li>
+<li><strong><code>LunarBase.Core.Tests</code> (Verification &amp; Validation):</strong> Automated unit and scenario test suite verifying ECSS requirements (<code>REQ-*</code>) using seeded deterministic simulation runs.</li>
+</ul>
+<hr />
+<h2 id="2-deployment-hosting-architecture">2. Deployment &amp; Hosting Architecture</h2>
+<p>The entire system (both the simulator and this documentation portal) runs on <strong>zero-cost static hosting</strong> via GitHub Pages. Once loaded by the browser, the MVP executes 100% client-side and offline (<code>REQ-NFR-001</code>, <code>REQ-NFR-002</code>). Optional cloud sync (v2) connects directly from the browser to Firebase without requiring a custom backend server.</p>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    
+    <nav class="panzoom-nav">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>flowchart TD
+    subgraph Dev [Source &amp; CI/CD]
+        GH[GitHub Repository&lt;br/&gt;main branch] --&gt; ACT1[GitHub Actions&lt;br/&gt;MkDocs Build]
+        GH --&gt; ACT2[GitHub Actions&lt;br/&gt;dotnet publish WASM]
+    end
+
+    subgraph Host [Static Hosting — GitHub Pages]
+        ACT1 --&gt; DOCS[Documentation Portal&lt;br/&gt;HTML / CSS / Mermaid]
+        ACT2 --&gt; WASM[Blazor WASM Bundle&lt;br/&gt;DLLs + Static Assets]
+    end
+
+    subgraph Client [User Browser — 100% Offline Capable MVP]
+        WASM --&gt;|Initial Download| UI[LunarBase.Web&lt;br/&gt;Blazor + SVG Console]
+        UI &lt;--&gt; CORE[LunarBase.Core&lt;br/&gt;Tick Engine in WASM]
+        UI &lt;--&gt; SAVE[ISaveGameService]
+        SAVE &lt;--&gt; LS[(Browser LocalStorage&lt;br/&gt;Auto-Save JSON)]
+        SAVE &lt;--&gt; FILE[Manual .json&lt;br/&gt;Export / Import]
+    end
+
+    subgraph Cloud [Optional Cloud Sync — v2 Post-MVP]
+        SAVE -.-&gt;|Opt-in Auth| FB[(Firebase Auth +&lt;br/&gt;Cloud Firestore Spark)]
+    end</code></pre> 
+    <div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+</div>
+<hr />
+<h2 id="3-component-subsystem-interaction">3. Component &amp; Subsystem Interaction</h2>
+<p>Communication follows a strict <strong>unidirectional data flow</strong> per simulation tick (<code>REQ-SIM-003</code>):</p>
+<ol>
+<li>The operator interacts with the SVG map or console panels, sending a typed <strong>Command</strong> (e.g., <code>DeployVsatCommand</code>, <code>IsolateBulkheadCommand</code>, <code>AbortEvaCommand</code>, <code>InitiateDeactivationCommand</code>) to <code>SimulationEngine</code>.</li>
+<li>On each tick, <code>SimulationEngine</code> steps subsystems in deterministic order: <strong>Environment → Power (EPS) → Life Support (ECLSS) → ISRU → Logistics &amp; Inventory → Mission &amp; Tasks → FDIR &amp; Mode Evaluation</strong>.</li>
+<li>After the tick completes, <code>SimulationEngine</code> publishes an immutable <code>BaseStateSnapshot</code> to <code>LunarBase.Web</code> to re-render the SVG schematic, telemetry bar, and C&amp;W event log.</li>
+</ol>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    
+    <nav class="panzoom-nav">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>graph TD
+    subgraph Web [LunarBase.Web — Blazor WASM UI]
+        TOP[Top Status Bar&lt;br/&gt;Clock, Mode, Crew, Autonomy]
+        SVG[Interactive 2D SVG Map&lt;br/&gt;Surface &amp; Habitat Rooms]
+        LOG[C&amp;W Event Log&lt;br/&gt;NASA Classes 1–4]
+        ACT[Task, Build &amp; Inventory Panel&lt;br/&gt;Resource Checks &amp; Commands]
+        SAV[Save / Persistence UI&lt;br/&gt;LocalStorage, JSON, v2 Cloud]
+    end
+
+    subgraph Core [LunarBase.Core — Pure C#]
+        ENG[SimulationEngine&lt;br/&gt;Unified Clock &amp; Tick Orchestrator]
+        ENV[EnvironmentModel&lt;br/&gt;Sun, Thermal, Dust, Quakes, SPEs]
+        PWR[PowerSubsystem&lt;br/&gt;VSAT, RFC, FSP 40 kWe]
+        ECLSS[EclssSubsystem&lt;br/&gt;56.5 kPa, O2/CO2, Thermal]
+        ISRU[IsruSubsystem&lt;br/&gt;Ice Mining, Electrolysis, Sintering]
+        INV[InventoryManager&lt;br/&gt;Food, H2O, Regolith, Spares]
+        MIS[MissionManager&lt;br/&gt;Phase Gates, Tasks, Crew Rotation]
+        FDIR[FdirController&lt;br/&gt;Operational Modes &amp; C&amp;W Alarms]
+    end
+
+    ACT --&gt;|Operator Commands| ENG
+    SVG --&gt;|Select / Inspect / Command| ENG
+    SAV &lt;--&gt;|Serialize / Restore State| ENG
+    ENG --&gt;|1. Update| ENV
+    ENG --&gt;|2. Update| PWR
+    ENG --&gt;|3. Update| ECLSS
+    ENG --&gt;|4. Update| ISRU
+    ENG --&gt;|5. Update| INV
+    ENG --&gt;|6. Update| MIS
+    ENG --&gt;|7. Evaluate| FDIR
+    ENG --&gt;|BaseStateSnapshot| TOP
+    ENG --&gt;|BaseStateSnapshot| SVG
+    ENG --&gt;|Alert Events| LOG</code></pre> 
+    <div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+</div>
+<hr />
+<h2 id="4-proposed-c-solution-structure">4. Proposed C# Solution Structure</h2>
+<div class="highlight"><pre><span></span><code>ArtemisSimulator/
+├── docs/                           # MkDocs Material documentation (ConOps, SRS, Arch, Sim, FDIR)
+├── src/
+│   ├── LunarBase.Core/             # Pure C# (.NET 8/9) — zero UI or cloud dependencies
+│   │   ├── Engine/                 # SimulationEngine, SimulationClock, BaseStateSnapshot
+│   │   ├── Environment/            # EnvironmentModel, HazardGenerator (seeded RNG)
+│   │   ├── Subsystems/             # PowerSubsystem, EclssSubsystem, IsruSubsystem
+│   │   ├── Logistics/              # InventoryManager, ResourceCost, ResupplySchedule
+│   │   ├── Mission/                # MissionManager, PhaseGateEvaluator, TaskQueue, CrewRoster
+│   │   ├── Fdir/                   # FdirController, OperationalMode, AlertSeverity (C&amp;W 1-4)
+│   │   └── Serialization/          # SaveStateDto, SimulationStateSerializer
+│   └── LunarBase.Web/              # Blazor WebAssembly frontend
+│       ├── Components/             # TopTelemetryBar, SvgBaseMap, CompartmentInspector, CwEventLog, InventoryPanel
+│       ├── Services/               # SimulationLoopService, ISaveGameService, LocalStorageSaveService, JsonFileSaveService
+│       │                           # (v2 planned: FirebaseSaveService)
+│       └── Pages/                  # MissionConsole.razor
+└── tests/
+    └── LunarBase.Core.Tests/       # xUnit verification tests mapped to REQ-* IDs
+</code></pre></div>
+<hr />
+<h2 id="5-architecture-decision-records-adrs">5. Architecture Decision Records (ADRs)</h2>
+<h3 id="adr-001-reject-live-real-time-space-weather-api-streaming">ADR-001: Reject Live Real-Time Space Weather API Streaming</h3>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> Early concept exploration considered streaming live solar flare and radiation alerts from NASA DONKI / NOAA SWPC APIs into the base radiation monitor.</li>
+<li><strong>Decision:</strong> Exclude live external API streaming. Drive Solar Particle Events (SPEs) and surface hazards from a local, seeded probabilistic model calibrated to NASA Solar Cycle 25 and Apollo/LRO statistics.</li>
+<li><strong>Rationale:</strong></li>
+<li><strong>Clock Desynchronization:</strong> The simulator uses accelerated time (<code>1x</code>–<code>20x</code>). A real-world 2-hour solar flare streamed at wall-clock speed would trap the crew in shelter for simulated weeks, breaking physical consistency.</li>
+<li><strong>Determinism &amp; Testability:</strong> Automated ECSS verification (<code>REQ-SIM-004</code>) requires reproducible hazard scenarios via seeded RNG.</li>
+<li><strong>Offline Reliability:</strong> Eliminates CORS issues, API rate limits, and network failures (<code>REQ-NFR-002</code>).</li>
+</ul>
+<h3 id="adr-002-modular-monolith-over-microservices">ADR-002: Modular Monolith Over Microservices</h3>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> Evaluated whether subsystems (Power, ECLSS, ISRU, FDIR) should be deployed as separate backend microservices.</li>
+<li><strong>Decision:</strong> Implement all subsystems as decoupled C# modules inside a single <code>LunarBase.Core</code> assembly running in-process inside Blazor WebAssembly.</li>
+<li><strong>Rationale:</strong></li>
+<li><strong>Domain Alignment:</strong> Real spacecraft flight software runs modular, strictly partitioned subsystems on a unified onboard computer rather than distributed cloud microservices.</li>
+<li><strong>Performance &amp; Cost:</strong> Eliminates network serialization latency (ensuring <code>&lt; 16 ms</code> ticks per <code>REQ-NFR-005</code>) and enables zero-cost static hosting on GitHub Pages.</li>
+</ul>
+<h3 id="adr-003-interactive-2d-svg-console-over-3d-engine-for-baseline-release">ADR-003: Interactive 2D SVG Console Over 3D Engine for Baseline Release</h3>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> Evaluated building the initial interface in Unity 3D versus a browser-based Blazor WebAssembly + 2D SVG schematic console.</li>
+<li><strong>Decision:</strong> Build the operator console in Blazor WASM using code-driven 2D SVG schematics, while keeping <code>LunarBase.Core</code> strictly decoupled for potential future Unity integration.</li>
+<li><strong>Rationale:</strong></li>
+<li><strong>Operational Authenticity:</strong> Real NASA/ESA Mission Control displays rely on high-contrast 2D telemetry schematics, status matrices, and color-coded C&amp;W annunciators rather than 3D camera views.</li>
+<li><strong>Accessibility:</strong> Runs instantaneously in any recruiter's or engineer's browser via a single URL with no installation required.</li>
+</ul>
+<h3 id="adr-004-staged-persistence-strategy-localstorage-mvp-optional-firebase-sync-in-v2">ADR-004: Staged Persistence Strategy (LocalStorage MVP, Optional Firebase Sync in v2)</h3>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> Users may want to continue a mission across different browsers or devices, while portfolio reviewers and engineers must be able to launch the simulator instantly without hitting a login wall.</li>
+<li><strong>Decision:</strong> Abstract all save/load operations behind an <code>ISaveGameService</code> interface in <code>LunarBase.Web</code>.</li>
+<li><strong>Release 1 (MVP):</strong> Implement <code>LocalStorageSaveService</code> (automatic local saves with a rolling cap on C&amp;W log entries) plus manual <code>.json</code> file Export/Import for cross-browser portability.</li>
+<li><strong>Release 2 (Post-MVP):</strong> Add an optional <code>FirebaseSaveService</code> (Firebase Auth + Cloud Firestore Spark Plan) enabling opt-in cross-device cloud sync while keeping <strong>Guest Mode</strong> as the default entry point.</li>
+<li><strong>Rationale:</strong></li>
+<li><strong>Zero Friction:</strong> Evaluators can test the simulator immediately via a single URL with no sign-up required (<code>REQ-NFR-006</code>).</li>
+<li><strong>Delivery Focus:</strong> Prevents authentication and security-rule setup from delaying core simulation and FDIR milestones.</li>
+<li><strong>Zero Cost &amp; Clean Separation:</strong> Remains $0 on static GitHub Pages + Firebase Spark tier, with zero impact on <code>LunarBase.Core</code>.</li>
+</ul>
+<hr />
+<h2 id="6-architecture-requirements-traceability">6. Architecture Requirements Traceability</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Architecture Element</th>
+<th style="text-align: left;">Satisfied Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Static GitHub Pages + Blazor WASM Deployment</td>
+<td style="text-align: left;"><code>REQ-NFR-001</code>, <code>REQ-NFR-002</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LunarBase.Core</code> / <code>LunarBase.Web</code> Separation</td>
+<td style="text-align: left;"><code>REQ-NFR-003</code>, <code>REQ-NFR-005</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ISaveGameService</code> (<code>LocalStorage</code> + JSON Export/Import; v2 Firebase)</td>
+<td style="text-align: left;"><code>REQ-NFR-004</code>, <code>REQ-NFR-006</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Deterministic Tick Pipeline (<code>SimulationEngine</code>)</td>
+<td style="text-align: left;"><code>REQ-SIM-001</code> – <code>REQ-SIM-004</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>InventoryManager</code> &amp; <code>MissionManager</code></td>
+<td style="text-align: left;"><code>REQ-LOG-001</code> – <code>REQ-LOG-004</code>, <code>REQ-MIS-001</code> – <code>REQ-MIS-008</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FdirController</code> (Decoupled Operational Modes + C&amp;W Classes)</td>
+<td style="text-align: left;"><code>REQ-FDIR-001</code> – <code>REQ-FDIR-008</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>

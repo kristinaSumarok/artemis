@@ -1,0 +1,1444 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kristinasumarok.github.io/artemis/04-simulation-logic/">
+      
+      
+        <link rel="prev" href="../03-architecture/">
+      
+      
+        <link rel="next" href="../05-fdir-safety/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>04 — Simulation Logic - Artemis Lunar Base Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#04-simulation-logic-mathematical-models" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-header__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Artemis Lunar Base Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 — Simulation Logic
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Artemis Lunar Base Simulator" class="md-nav__button md-logo" aria-label="Artemis Lunar Base Simulator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Artemis Lunar Base Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-conops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Concept of Operations (ConOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-requirements-srs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 — Software Requirements (SRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Simulation Logic
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Simulation Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-unified-clock-deterministic-tick-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Unified Clock &amp; Deterministic Tick Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Unified Clock &amp; Deterministic Tick Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-time-scale-req-sim-001-req-sim-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Time Scale (REQ-SIM-001, REQ-SIM-002)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-tick-execution-order-req-sim-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Tick Execution Order (REQ-SIM-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lunar-south-pole-environment-environmentmodel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lunar South Pole Environment (EnvironmentModel)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Lunar South Pole Environment (EnvironmentModel)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-illumination-eclipse-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Illumination &amp; Eclipse Cycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-external-surface-temperature-t_ext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 External Surface Temperature (T_ext)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-regolith-dust-accumulation-req-fdir-007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Regolith Dust Accumulation (REQ-FDIR-007)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-electrical-power-system-eps-powersubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Electrical Power System — EPS (PowerSubsystem)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Electrical Power System — EPS (PowerSubsystem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-power-generation-req-pwr-001-req-pwr-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Power Generation (REQ-PWR-001, REQ-PWR-006)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-load-net-power-margin-req-pwr-003-req-pwr-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Load &amp; Net Power Margin (REQ-PWR-003, REQ-PWR-005)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-energy-storage-batteries-rfcs-req-pwr-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Energy Storage — Batteries &amp; RFCs (REQ-PWR-002)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-life-support-eclss-eclsssubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Life Support — ECLSS (EclssSubsystem)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Life Support — ECLSS (EclssSubsystem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-metabolic-rates-req-eclss-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Metabolic Rates (REQ-ECLSS-001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-cabin-atmosphere-scrubbing-req-eclss-002-req-eclss-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Cabin Atmosphere &amp; Scrubbing (REQ-ECLSS-002, REQ-ECLSS-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-cabin-thermal-balance-req-eclss-004-req-eclss-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cabin Thermal Balance (REQ-ECLSS-004, REQ-ECLSS-006)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-in-situ-resource-utilization-isru-isrusubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. In-Situ Resource Utilization — ISRU (IsruSubsystem)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-calibrated-stochastic-hazard-model-hazardgenerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Calibrated Stochastic Hazard Model (HazardGenerator)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Calibrated Stochastic Hazard Model (HazardGenerator)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-per-tick-trigger-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Per-Tick Trigger Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-hazard-parameters-physical-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Hazard Parameters &amp; Physical Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-radiation-shielding-attenuation-a_shield-gcr-background-req-fdir-004-req-fdir-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Radiation Shielding Attenuation (A_shield) &amp; GCR Background (REQ-FDIR-004, REQ-FDIR-005)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-logistics-days-of-autonomy-inventorymanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Logistics &amp; Days of Autonomy (InventoryManager)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-traceability-to-srs-02-requirements-srsmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Traceability to SRS (02-requirements-srs.md)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-fdir-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 — Safety & Faults (FDIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Standards & References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-unified-clock-deterministic-tick-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Unified Clock &amp; Deterministic Tick Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Unified Clock &amp; Deterministic Tick Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-time-scale-req-sim-001-req-sim-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Time Scale (REQ-SIM-001, REQ-SIM-002)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-tick-execution-order-req-sim-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Tick Execution Order (REQ-SIM-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lunar-south-pole-environment-environmentmodel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lunar South Pole Environment (EnvironmentModel)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Lunar South Pole Environment (EnvironmentModel)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-illumination-eclipse-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Illumination &amp; Eclipse Cycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-external-surface-temperature-t_ext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 External Surface Temperature (T_ext)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-regolith-dust-accumulation-req-fdir-007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Regolith Dust Accumulation (REQ-FDIR-007)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-electrical-power-system-eps-powersubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Electrical Power System — EPS (PowerSubsystem)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Electrical Power System — EPS (PowerSubsystem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-power-generation-req-pwr-001-req-pwr-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Power Generation (REQ-PWR-001, REQ-PWR-006)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-load-net-power-margin-req-pwr-003-req-pwr-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Load &amp; Net Power Margin (REQ-PWR-003, REQ-PWR-005)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-energy-storage-batteries-rfcs-req-pwr-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Energy Storage — Batteries &amp; RFCs (REQ-PWR-002)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-life-support-eclss-eclsssubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Life Support — ECLSS (EclssSubsystem)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Life Support — ECLSS (EclssSubsystem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-metabolic-rates-req-eclss-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Metabolic Rates (REQ-ECLSS-001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-cabin-atmosphere-scrubbing-req-eclss-002-req-eclss-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Cabin Atmosphere &amp; Scrubbing (REQ-ECLSS-002, REQ-ECLSS-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-cabin-thermal-balance-req-eclss-004-req-eclss-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cabin Thermal Balance (REQ-ECLSS-004, REQ-ECLSS-006)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-in-situ-resource-utilization-isru-isrusubsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. In-Situ Resource Utilization — ISRU (IsruSubsystem)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-calibrated-stochastic-hazard-model-hazardgenerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Calibrated Stochastic Hazard Model (HazardGenerator)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Calibrated Stochastic Hazard Model (HazardGenerator)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-per-tick-trigger-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Per-Tick Trigger Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-hazard-parameters-physical-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Hazard Parameters &amp; Physical Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-radiation-shielding-attenuation-a_shield-gcr-background-req-fdir-004-req-fdir-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Radiation Shielding Attenuation (A_shield) &amp; GCR Background (REQ-FDIR-004, REQ-FDIR-005)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-logistics-days-of-autonomy-inventorymanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Logistics &amp; Days of Autonomy (InventoryManager)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-traceability-to-srs-02-requirements-srsmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Traceability to SRS (02-requirements-srs.md)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="04-simulation-logic-mathematical-models">04 — Simulation Logic &amp; Mathematical Models</h1>
+<div class="admonition info">
+<p class="admonition-title">Document Purpose</p>
+<p>This specification defines the discrete-time physics, resource mass-balance equations, environmental curves, and stochastic hazard probabilities implemented in <code>LunarBase.Core</code>. It satisfies <code>REQ-SIM-*</code>, <code>REQ-PWR-*</code>, <code>REQ-ECLSS-*</code>, <code>REQ-ISRU-*</code>, <code>REQ-LOG-*</code>, and <code>REQ-FDIR-*</code> from <a href="../02-requirements-srs/">02-requirements-srs.md</a>.</p>
+</div>
+<hr />
+<h2 id="1-unified-clock-deterministic-tick-pipeline">1. Unified Clock &amp; Deterministic Tick Pipeline</h2>
+<h3 id="11-time-scale-req-sim-001-req-sim-002">1.1 Time Scale (<code>REQ-SIM-001</code>, <code>REQ-SIM-002</code>)</h3>
+<ul>
+<li><strong>Base Tick Step (<code>Δt</code>):</strong> <code>1 tick = 1 simulated minute</code> (<code>1/60 hr</code>, <code>1/1440 day</code>).</li>
+<li>At <code>1x</code> speed: <code>1 tick / real second</code> (1 simulated day = 24 real minutes).</li>
+<li>At <code>5x</code> speed: <code>5 ticks / real second</code> (1 simulated day = 4.8 real minutes).</li>
+<li>At <code>20x</code> speed: <code>20 ticks / real second</code> (1 simulated day = 72 real seconds).</li>
+<li><strong>Why 1-minute ticks?</strong> Cabin breach detection (<code>&gt; 1.0 kPa/min</code> per <code>REQ-FDIR-003</code>) maps 1:1 to a single tick, and executing 20 ticks/sec keeps CPU time well under the <code>&lt; 16 ms</code> budget (<code>REQ-NFR-005</code>).</li>
+</ul>
+<h3 id="12-tick-execution-order-req-sim-003">1.2 Tick Execution Order (<code>REQ-SIM-003</code>)</h3>
+<p>Every tick executes the seven modules in strict sequence so no subsystem reads stale values:</p>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    
+    <nav class="panzoom-nav">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>flowchart TD
+    CLK[0. Advance SimulationClock&lt;br/&gt;t = t + Δt] --&gt; ENV[1. EnvironmentModel&lt;br/&gt;Sun, Temp, Dust, Stochastic Hazards]
+    ENV --&gt; PWR[2. PowerSubsystem&lt;br/&gt;VSAT + FSP Generation, Storage, Net Margin]
+    PWR --&gt; ECLSS[3. EclssSubsystem&lt;br/&gt;O2/CO2 Mass Balance, Pressure, Cabin Temp]
+    ECLSS --&gt; ISRU[4. IsruSubsystem&lt;br/&gt;Ice Mining, Electrolysis, Sintering, Hydroponics]
+    ISRU --&gt; INV[5. InventoryManager&lt;br/&gt;Apply Deltas, Compute Days of Autonomy]
+    INV --&gt; MIS[6. MissionManager&lt;br/&gt;Advance Tasks, Check Phase Gates &amp; Crew Shift]
+    MIS --&gt; FDIR[7. FdirController&lt;br/&gt;Evaluate Thresholds, C&amp;W Alarms, Modes, LOC/LOM]
+    FDIR --&gt; SNAP[Publish Immutable BaseStateSnapshot to UI]</code></pre> 
+    <div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+</div>
+<hr />
+<h2 id="2-lunar-south-pole-environment-environmentmodel">2. Lunar South Pole Environment (<code>EnvironmentModel</code>)</h2>
+<h3 id="21-illumination-eclipse-cycle">2.1 Illumination &amp; Eclipse Cycle</h3>
+<p>Lunar South Pole ridges (e.g., Shackleton / Malapert rim) experience long sunlit periods interrupted by terrain-shadow eclipses lasting <strong>48 to 140 hours</strong>.</p>
+<ul>
+<li><strong>Illumination Factor (<code>I_sun</code>):</strong> Range <code>[0.0, 1.0]</code>.</li>
+<li><code>1.0</code> during full sunlight (low horizon grazing angle tracked by vertical arrays).</li>
+<li>Transitions linearly over 60 ticks (1 simulated hour) at eclipse entry/exit to model crater-rim penumbra.</li>
+<li><code>0.0</code> during full terrain shadow (eclipse).</li>
+</ul>
+<h3 id="22-external-surface-temperature-t_ext">2.2 External Surface Temperature (<code>T_ext</code>)</h3>
+<p>Calibrated to <strong>LRO Diviner</strong> South Pole measurements:</p>
+<p><div class="highlight"><pre><span></span><code>T_target_ext = -220.0 + (270.0 × I_sun)     // Sunlit peak ≈ +50 °C; Deep eclipse ≈ -220 °C
+T_ext(t)     = T_ext(t-1) + α_surf × (T_target_ext − T_ext(t-1))
+</code></pre></div>
+* Thermal lag coefficient <code>α_surf = 0.015 / tick</code> produces a realistic steep drop upon entering shadow without an instantaneous jump.</p>
+<h3 id="23-regolith-dust-accumulation-req-fdir-007">2.3 Regolith Dust Accumulation (<code>REQ-FDIR-007</code>)</h3>
+<p>Each exposed surface asset (VSAT mast, Suitport seal) tracks a dust degradation factor <code>D_dust</code> in <code>[0.0, 0.60]</code>:</p>
+<p><div class="highlight"><pre><span></span><code>ΔD_dust = (k_ambient × Δt) + (k_eva × N_active_evas × Δt) + D_landing_spike
+D_dust  = clamp(D_dust + ΔD_dust, 0.0, 0.60)
+</code></pre></div>
+* <code>k_ambient = 0.0005 / day</code> (electrostatic levitation at terminator crossings).
+* <code>k_eva = 0.004 / EVA-hour</code> (crew/rover kicked-up regolith).
+* <code>D_landing_spike = 0.15</code> if a cargo/crew lander arrives without a sintered landing pad (<code>REQ-FDIR-008</code>), else <code>0.01</code>.
+* Completing a <strong>Clean / Service Maintenance Task</strong> resets <code>D_dust = 0.0</code> for that asset.</p>
+<hr />
+<h2 id="3-electrical-power-system-eps-powersubsystem">3. Electrical Power System — EPS (<code>PowerSubsystem</code>)</h2>
+<h3 id="31-power-generation-req-pwr-001-req-pwr-006">3.1 Power Generation (<code>REQ-PWR-001</code>, <code>REQ-PWR-006</code>)</h3>
+<p>Total power generated per tick (in <code>kW</code>):</p>
+<p><div class="highlight"><pre><span></span><code>P_vsat = Σ (P_rated_i × I_sun × (1.0 − D_dust_i) × η_align_i)
+P_fsp  = 40.0 kWe   (if Phase 4 Fission Surface Power is online, else 0.0)
+P_gen  = P_vsat + P_fsp
+</code></pre></div>
+* <strong>VSAT Rated Output (<code>P_rated_i</code>):</strong> <code>10.0 kW</code> per deployed vertical array.
+* <strong>Alignment Factor (<code>η_align_i</code>):</strong> <code>1.0</code> nominal; drops to <code>0.55–0.80</code> if misaligned by a moonquake (<code>REQ-FDIR-006</code>) until re-aligned.</p>
+<h3 id="32-load-net-power-margin-req-pwr-003-req-pwr-005">3.2 Load &amp; Net Power Margin (<code>REQ-PWR-003</code>, <code>REQ-PWR-005</code>)</h3>
+<p><div class="highlight"><pre><span></span><code>P_load = P_eclss + P_thermal + P_comms + P_isru + P_tasks + P_hydroponics
+P_net  = P_gen − P_load
+</code></pre></div>
+* When <code>BaseOperationalMode == SAFE_MODE</code>, <code>P_isru</code>, <code>P_hydroponics</code>, and non-critical <code>P_tasks</code> are forced to <code>0.0 kW</code> (automatic load shedding).</p>
+<h3 id="33-energy-storage-batteries-rfcs-req-pwr-002">3.3 Energy Storage — Batteries &amp; RFCs (<code>REQ-PWR-002</code>)</h3>
+<p>Storage state <code>E_stored</code> (in <code>kWh</code>, capped at <code>E_max</code>):</p>
+<div class="highlight"><pre><span></span><code>If P_net &gt;= 0:   // Charging
+    ΔE = P_net × (Δt / 60) × η_charge
+Else:            // Discharging
+    ΔE = P_net × (Δt / 60) / η_discharge
+
+E_stored = clamp(E_stored + ΔE, 0.0, E_max)
+SoC      = (E_stored / E_max) × 100%
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Asset</th>
+<th style="text-align: center;">Capacity (<code>E_max</code>)</th>
+<th style="text-align: center;">Charge Eff. (<code>η_charge</code>)</th>
+<th style="text-align: center;">Discharge Eff. (<code>η_discharge</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Phase 1 Battery Bank</td>
+<td style="text-align: center;"><code>120 kWh</code></td>
+<td style="text-align: center;"><code>0.92</code></td>
+<td style="text-align: center;"><code>0.95</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 2+ Regenerative Fuel Cell (RFC)</td>
+<td style="text-align: center;"><code>600 kWh</code></td>
+<td style="text-align: center;"><code>0.70</code></td>
+<td style="text-align: center;"><code>0.75</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-life-support-eclss-eclsssubsystem">4. Life Support — ECLSS (<code>EclssSubsystem</code>)</h2>
+<h3 id="41-metabolic-rates-req-eclss-001">4.1 Metabolic Rates (<code>REQ-ECLSS-001</code>)</h3>
+<p>Per active crew member (<code>N_crew = 0</code> during <code>DORMANCY</code>):</p>
+<p><div class="highlight"><pre><span></span><code>ΔO2_consumed  = N_crew × (0.84 / 1440) kg/tick
+ΔCO2_produced = N_crew × (1.00 / 1440) kg/tick
+ΔH2O_consumed = N_crew × (2.50 / 1440) L/tick   × (1.0 − η_water_recovery)
+</code></pre></div>
+* <strong>Water Recovery (<code>η_water_recovery</code>):</strong> <code>0.75</code> in Phase 1 (HLS lander) → <code>0.90</code> in Phase 2+ (Surface Habitat closed-loop processor).</p>
+<h3 id="42-cabin-atmosphere-scrubbing-req-eclss-002-req-eclss-003">4.2 Cabin Atmosphere &amp; Scrubbing (<code>REQ-ECLSS-002</code>, <code>REQ-ECLSS-003</code>)</h3>
+<p>Target <strong>Exploration Atmosphere</strong>: <code>P_target = 56.5 kPa</code>, <code>34% O₂</code> (<code>pO₂ ≈ 19.2 kPa</code>).</p>
+<ul>
+<li><strong>CO₂ Scrubbing:</strong>
+  <div class="highlight"><pre><span></span><code>ΔCO2_scrubbed = R_scrub_max × (P_scrubber_actual / P_scrubber_rated) × Δt
+m_CO2(t)      = max(0.0, m_CO2(t-1) + ΔCO2_produced − ΔCO2_scrubbed)
+pCO2          = (m_CO2 / M_CO2) × (R_gas × T_cabin_K / V_hab)
+</code></pre></div></li>
+<li><strong>Micrometeoroid Breach Depressurization (<code>REQ-FDIR-003</code>):</strong>
+  For any breached, unisolated compartment with leak rate <code>k_leak</code> (typically <code>1.2–3.5 kPa/min</code>):
+  <div class="highlight"><pre><span></span><code>ΔP_leak = k_leak × (P_comp / 56.5) × Δt
+P_comp  = max(0.0, P_comp − ΔP_leak)
+</code></pre></div>
+  Isolating the compartment's bulkhead stops pressure loss from propagating to adjacent habitats.</li>
+</ul>
+<h3 id="43-cabin-thermal-balance-req-eclss-004-req-eclss-006">4.3 Cabin Thermal Balance (<code>REQ-ECLSS-004</code>, <code>REQ-ECLSS-006</code>)</h3>
+<p>Heater power scales dynamically with the temperature delta across the hull:</p>
+<p><div class="highlight"><pre><span></span><code>Q_loss   = U_hull × (T_cabin − T_ext)                 // Heat lost to lunar environment (kW)
+P_heat   = clamp(Q_loss − Q_metabolic − Q_avionics, 0.0, P_heater_max)
+ΔT_cabin = ((P_heat_supplied + Q_metabolic + Q_avionics − Q_loss) / C_thermal) × (Δt × 60)
+</code></pre></div>
+* Target <code>T_cabin</code>: <code>21.0 °C</code> (<code>CREWED_NOMINAL</code>), <code>8.0 °C</code> (<code>DORMANCY</code> preservation; LOM if <code>&lt; 0 °C</code>).
+* Metabolic heat <code>Q_metabolic ≈ 0.12 kW / astronaut</code>.</p>
+<hr />
+<h2 id="5-in-situ-resource-utilization-isru-isrusubsystem">5. In-Situ Resource Utilization — ISRU (<code>IsruSubsystem</code>)</h2>
+<p>All ISRU plants only run when powered (automatically paused in <code>SAFE_MODE</code> or <code>DORMANCY</code> unless manually overridden with FSP).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Process</th>
+<th style="text-align: center;">Power Input</th>
+<th style="text-align: left;">Material Input</th>
+<th style="text-align: left;">Output per Simulated Hour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Ice Extractor</strong> (<code>REQ-ISRU-001</code>)</td>
+<td style="text-align: center;"><code>6.0 kW</code></td>
+<td style="text-align: left;">Mapped PSR deposit</td>
+<td style="text-align: left;"><code>+2.5 kg raw ice</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Water Purifier + Electrolysis</strong> (<code>REQ-ISRU-002</code>)</td>
+<td style="text-align: center;"><code>8.0 kW</code></td>
+<td style="text-align: left;"><code>2.0 kg raw ice</code></td>
+<td style="text-align: left;"><code>+1.0 L potable H₂O</code> OR <code>+0.889 kg O₂</code> + <code>+0.111 kg H₂</code> <em>(stoichiometric split)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regolith Sintering Unit</strong> (<code>REQ-ISRU-003</code>)</td>
+<td style="text-align: center;"><code>5.0 kW</code></td>
+<td style="text-align: left;"><code>15.0 kg raw regolith</code></td>
+<td style="text-align: left;"><code>+12.0 kg sintered blocks</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hydroponics Bay</strong> (<code>REQ-ISRU-004</code>)</td>
+<td style="text-align: center;"><code>6.5 kW</code></td>
+<td style="text-align: left;"><code>1.5 L potable H₂O/day</code></td>
+<td style="text-align: left;"><code>+1.0 crew-day fresh food / day</code> (offsets <code>&gt;= 25%</code> of 4-crew Earth Rations)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-calibrated-stochastic-hazard-model-hazardgenerator">6. Calibrated Stochastic Hazard Model (<code>HazardGenerator</code>)</h2>
+<p>Hazards are <strong>not scripted on fixed timers</strong>. Each tick evaluates a memoryless <strong>Poisson probability</strong> using a seeded PRNG (<code>System.Random(seed)</code> per <code>REQ-SIM-004</code>), allowing truly unpredictable runs for players while remaining 100% reproducible for automated tests.</p>
+<h3 id="61-per-tick-trigger-probability">6.1 Per-Tick Trigger Probability</h3>
+<p><div class="highlight"><pre><span></span><code>P_tick = 1.0 − exp(−λ_base × M_intensity × (Δt / 1440))
+</code></pre></div>
+* <code>λ_base</code>: Expected events per simulated day (calibrated to NASA/Apollo datasets).
+* <code>M_intensity</code>: Configurable scenario multiplier (<code>1.0x NASA Realistic</code> default; <code>3.0x Stress Test</code> for rapid evaluation).</p>
+<h3 id="62-hazard-parameters-physical-effects">6.2 Hazard Parameters &amp; Physical Effects</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Hazard</th>
+<th style="text-align: center;">Baseline Rate (<code>λ_base</code>)</th>
+<th style="text-align: left;">Modifiers</th>
+<th style="text-align: left;">Physical Effect in Engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Solar Particle Event (SPE)</strong></td>
+<td style="text-align: center;"><code>0.025 / day</code> <em>(Solar Cycle 25 active phase)</em></td>
+<td style="text-align: left;">30–90 min warning ramp before peak</td>
+<td style="text-align: left;">External flux rises to <code>8–25 mSv/hr</code> for <code>6–24 hrs</code>. Crew dose per tick: <code>ΔDose = Flux × (1 − A_shield) × (Δt / 60)</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Micrometeoroid Breach</strong></td>
+<td style="text-align: center;"><code>0.006 / day</code></td>
+<td style="text-align: left;">Scaled by exposed module count; <code>× 0.25</code> once regolith shielding is built</td>
+<td style="text-align: left;">Punctures 1 random unshielded compartment (<code>k_leak = 1.5–3.0 kPa/min</code>), tripping Class 1 Emergency.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Shallow Moonquake</strong></td>
+<td style="text-align: center;"><code>0.015 / day</code></td>
+<td style="text-align: left;">Random (tectonic)</td>
+<td style="text-align: left;"><code>40%</code> chance to misalign a VSAT array (<code>η_align</code> drops <code>0.25</code>) or loosen a pipe coupling.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Thermal Moonquake</strong></td>
+<td style="text-align: center;"><code>0.050 / day</code></td>
+<td style="text-align: left;">Active <strong>only</strong> within ±4 hrs of eclipse entry/exit</td>
+<td style="text-align: left;">Mild structural vibration; minor dust spike (<code>+0.02</code>) and low chance of sensor fault.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-radiation-shielding-attenuation-a_shield-gcr-background-req-fdir-004-req-fdir-005">6.3 Radiation Shielding Attenuation (<code>A_shield</code>) &amp; GCR Background (<code>REQ-FDIR-004</code>, <code>REQ-FDIR-005</code>)</h3>
+<p>Even without an active SPE, Galactic Cosmic Rays (GCR) add a constant background flux of <strong><code>0.055 mSv/hr</code></strong> (~<code>1.3 mSv/day</code> unshielded on the lunar surface):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Crew Location</th>
+<th style="text-align: center;">Attenuation (<code>A_shield</code>)</th>
+<th style="text-align: center;">Effective SPE Dose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Surface EVA (Spacesuit only)</td>
+<td style="text-align: center;"><code>0.05</code> (5%)</td>
+<td style="text-align: center;"><code>95%</code> of external flux</td>
+</tr>
+<tr>
+<td style="text-align: left;">HLS Lander / Unshielded Habitat</td>
+<td style="text-align: center;"><code>0.40</code> (40%)</td>
+<td style="text-align: center;"><code>60%</code> of external flux</td>
+</tr>
+<tr>
+<td style="text-align: left;">Water-Wall Storm Shelter (Phases 1–2)</td>
+<td style="text-align: center;"><code>0.65</code> (65%)</td>
+<td style="text-align: center;"><code>35%</code> of external flux</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regolith-Shielded Habitat (Phase 3+)</td>
+<td style="text-align: center;"><code>0.80</code> (80%)</td>
+<td style="text-align: center;"><code>20%</code> of external flux <em>(exceeds <code>&gt;= 70%</code> KPI)</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-logistics-days-of-autonomy-inventorymanager">7. Logistics &amp; Days of Autonomy (<code>InventoryManager</code>)</h2>
+<p>To drive the top telemetry bar (<code>REQ-LOG-003</code>), remaining autonomy for each consumable <code>X</code> (<code>O₂</code>, <code>Potable H₂O</code>, <code>Food</code>) is recalculated every tick:</p>
+<div class="highlight"><pre><span></span><code>NetDailyBurn(X) = DailyConsumption(X) − DailyProduction(X)
+
+If NetDailyBurn(X) &lt;= 0:
+    DaysOfAutonomy(X) = ∞   // Displayed as "NET+" (self-sustaining)
+Else:
+    DaysOfAutonomy(X) = CurrentStock(X) / NetDailyBurn(X)
+</code></pre></div>
+<hr />
+<h2 id="8-traceability-to-srs-02-requirements-srsmd">8. Traceability to SRS (<code>02-requirements-srs.md</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model Section</th>
+<th style="text-align: left;">Satisfied Requirements</th>
+<th style="text-align: left;">C# Implementation Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. Clock &amp; Tick Pipeline</td>
+<td style="text-align: left;"><code>REQ-SIM-001</code> – <code>REQ-SIM-004</code>, <code>REQ-NFR-005</code></td>
+<td style="text-align: left;"><code>SimulationEngine.StepTick()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">2. Environment &amp; Dust</td>
+<td style="text-align: left;"><code>REQ-PWR-001</code>, <code>REQ-FDIR-007</code>, <code>REQ-FDIR-008</code></td>
+<td style="text-align: left;"><code>EnvironmentModel.Update()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">3. EPS Generation &amp; Storage</td>
+<td style="text-align: left;"><code>REQ-PWR-001</code> – <code>REQ-PWR-006</code></td>
+<td style="text-align: left;"><code>PowerSubsystem.Update()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">4. ECLSS &amp; Thermal</td>
+<td style="text-align: left;"><code>REQ-ECLSS-001</code> – <code>REQ-ECLSS-006</code></td>
+<td style="text-align: left;"><code>EclssSubsystem.Update()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">5. ISRU Stoichiometry</td>
+<td style="text-align: left;"><code>REQ-ISRU-001</code> – <code>REQ-ISRU-004</code></td>
+<td style="text-align: left;"><code>IsruSubsystem.Update()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">6. Stochastic Hazards &amp; Radiation</td>
+<td style="text-align: left;"><code>REQ-FDIR-003</code> – <code>REQ-FDIR-006</code></td>
+<td style="text-align: left;"><code>HazardGenerator.EvaluateTick()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">7. Autonomy &amp; Inventory</td>
+<td style="text-align: left;"><code>REQ-LOG-001</code> – <code>REQ-LOG-004</code></td>
+<td style="text-align: left;"><code>InventoryManager.Update()</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>
